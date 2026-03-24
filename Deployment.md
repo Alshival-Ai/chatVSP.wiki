@@ -55,6 +55,29 @@ sudo docker compose -f docker-compose.prod.yml build web_server api_server backg
 sudo docker compose -f docker-compose.prod.yml up -d --no-deps web_server api_server background nginx
 ```
 
+
+## Enterprise Feature Toggle
+
+For this deployment, enterprise features were enabled with the following `deployment/docker_compose/.env` values:
+
+- `ENABLE_PAID_ENTERPRISE_EDITION_FEATURES=true`
+- `LICENSE_ENFORCEMENT_ENABLED=false`
+- `NEXT_PUBLIC_ENABLE_PAID_EE_FEATURES=true`
+
+Apply changes with:
+
+```bash
+cd deployment/docker_compose
+sudo docker compose -f docker-compose.prod.yml build web_server
+sudo docker compose -f docker-compose.prod.yml up -d --no-deps api_server background web_server nginx
+sudo docker compose -f docker-compose.prod.yml up -d --no-deps --force-recreate nginx
+```
+
+Validation:
+
+- `/api/health` returns `200`
+- `/enterprise-settings` returns `200`
+
 ## Note on TLS
 
 TLS is terminated at ALB via ACM. Instance nginx should run HTTP template mode for upstream routing.
