@@ -1,18 +1,8 @@
-# Voice Capabilities
+# Voice Features
 
-The app supports:
+chatVSP supports:
 
-- Speech to text (STT)
-- Text to speech (TTS)
-- Authenticated WebSocket streaming for transcription
+- speech-to-text (microphone input)
+- text-to-speech (spoken responses)
 
-## Runtime Requirements
-
-- voice providers configured
-- `WEB_DOMAIN` equals public browser origin
-- proxy layers support WebSocket upgrade headers
-
-## Related Pages
-
-- [Architecture](Architecture)
-- [Troubleshooting 502 and Voice WebSockets](Troubleshooting-502-and-Voice-WebSockets)
+If voice is unavailable in your account, contact your admin to confirm provider setup.

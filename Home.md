@@ -1,29 +1,22 @@
-# chatVSP Wiki
+# chatVSP Customer Guide
 
-chatVSP is a self-hosted AI chat application derived from Onyx, with support for chat, agents, document search, admin controls, code interpreter, and voice capabilities.
+This wiki is for customer and end-user guidance.
 
 ## Start Here
 
-- [Deployment](Deployment)
-- [Architecture](Architecture)
-- [Health Checks](Health-Checks)
-- [Branding and Custom Images](Branding-and-Custom-Images)
-- [Troubleshooting 502 and Voice WebSockets](Troubleshooting-502-and-Voice-WebSockets)
-- [Voice Capabilities](Voice-Capabilities)
+- [Quick Start](Quick-Start)
+- [Using chatVSP](Using-chatVSP)
+- [Voice Features](Voice-Capabilities)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
 
-## Current Production Endpoints (2026-03-24)
+## Product URL
 
-- App: `https://chatvsp.vsp-app-aws-us-west-2.com`
-- SSH: `ssh-chatvsp.vsp-app-aws-us-west-2.com:22`
+- `https://chatvsp.vsp-app-aws-us-west-2.com`
 
-## Core Components
+## Internal Technical Documentation
 
-- `web_server`: Next.js frontend
-- `api_server`: FastAPI backend
-- `nginx`: reverse proxy in front of web and API
-- `relational_db`: PostgreSQL
-- `cache`: Redis
-- `index`: Vespa document index
-- `opensearch`: OpenSearch search backend
-- `inference_model_server` and `indexing_model_server`: model-serving processes
-- `background`: async/background workers
+Infrastructure, AWS networking, deployment runbooks, and engineering internals are maintained in:
+
+- `ProjectWIKI` in the repository:
+- https://github.com/Alshival-Ai/chatVSP/tree/main/ProjectWIKI
