@@ -13,6 +13,13 @@
 - Personal settings (`/app/settings`)
 - Admin panel (`/admin`) for authorized admins only
 
+## Neural Labs Desktop
+
+- If Neural Labs is enabled for your account, open it from the main app navigation.
+- In the desktop settings app, the default background is `Sunset Grid`.
+- You can switch between built-in backgrounds or upload one custom image.
+- Custom background uploads are stored in your Neural Labs workspace so they can be reused later.
+
 ## Tips
 
 - Be explicit in prompts when asking for sources or strict format output.
