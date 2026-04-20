@@ -16,6 +16,7 @@
 ## Neural Labs Desktop
 
 - If Neural Labs is enabled for your account, open it from the main app navigation.
+- The desktop opens as a blank workspace until you launch an app from the taskbar.
 - In the desktop settings app, the default background is `Sunset Grid`.
 - You can switch between built-in backgrounds or upload one custom image.
 - Custom background uploads are stored in your Neural Labs workspace so they can be reused later.
