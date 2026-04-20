@@ -17,6 +17,7 @@
 
 - If Neural Labs is enabled for your account, open it from the main app navigation.
 - The desktop opens as a blank workspace until you launch an app from the taskbar.
+- The desktop settings app includes a color-mode selector for `Auto`, `Light`, or `Dark`.
 - In the desktop settings app, the default background is `Sunset Grid`.
 - You can switch between built-in backgrounds or upload one custom image.
 - Uploaded custom backgrounds can also be deleted from the desktop settings card.
