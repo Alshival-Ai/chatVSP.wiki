@@ -21,10 +21,10 @@ Examples:
 
 The root Next.js document sets the initial `html` and `body` background in
 `web/src/app/layout.tsx` before `next-themes` hydrates. It uses the saved user
-theme preference when available, stores that preference in `localStorage`, and
-applies `#f7fbff` for light mode or `#0d1b2d` for dark mode so the browser does
-not paint the wrong theme before the bundled CSS and theme provider finish
-loading.
+theme preference when available, falls back to `system`, writes that effective
+preference to `localStorage`, and applies `#f7fbff` for light mode or `#0d1b2d`
+for dark mode so stale browser storage does not make Auto mode paint the wrong
+theme before the bundled CSS and theme provider finish loading.
 
 ## Sidebar Logo Header
 
