@@ -17,6 +17,13 @@ Examples:
 - `web/src/app/layout.tsx`
 - multiple `web/src/**` text labels and strings
 
+## First Paint Background
+
+The root Next.js document sets the initial `html` and `body` background in
+`web/src/app/layout.tsx` to `var(--background-tint-01, #f7fbff)`. Keep that
+fallback aligned with the default light chatVSP tint so the browser does not
+paint white before the bundled CSS and theme provider finish loading.
+
 ## Correct Pattern for ChatVSP Branding
 
 Build custom services from repository source:
