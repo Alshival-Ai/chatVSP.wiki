@@ -24,6 +24,12 @@ The root Next.js document sets the initial `html` and `body` background in
 fallback aligned with the default light chatVSP tint so the browser does not
 paint white before the bundled CSS and theme provider finish loading.
 
+## Sidebar Logo Header
+
+The sidebar header uses `web/src/refresh-components/Logo.tsx`. It renders the
+configured app logo and application name only; it does not include a
+`Powered by chatVSP` subtitle.
+
 ## Correct Pattern for ChatVSP Branding
 
 Build custom services from repository source:
