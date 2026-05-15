@@ -20,9 +20,11 @@ Examples:
 ## First Paint Background
 
 The root Next.js document sets the initial `html` and `body` background in
-`web/src/app/layout.tsx` to `var(--background-tint-01, #f7fbff)`. Keep that
-fallback aligned with the default light chatVSP tint so the browser does not
-paint white before the bundled CSS and theme provider finish loading.
+`web/src/app/layout.tsx` before `next-themes` hydrates. It uses the saved user
+theme preference when available, stores that preference in `localStorage`, and
+applies `#f7fbff` for light mode or `#0d1b2d` for dark mode so the browser does
+not paint the wrong theme before the bundled CSS and theme provider finish
+loading.
 
 ## Sidebar Logo Header
 
