@@ -1,58 +1,45 @@
 # Architecture
 
-## High-Level Request Flow
+## Request Flow
 
-1. Browser resolves Route 53 hostname.
-2. Request goes to ALB.
+1. Browser hits Route 53 hostname.
+2. Route 53 aliases to ALB.
 3. ALB terminates TLS with ACM and forwards HTTP to EC2.
-4. Instance nginx routes:
-   - `/` to `web_server`
+4. EC2 nginx routes:
    - `/api/*` to `api_server`
-5. `api_server` reads from PostgreSQL/Redis and uses Vespa/OpenSearch/model servers.
+   - `/` to `web_server`
+5. `api_server` uses PostgreSQL, Redis, Vespa, OpenSearch, model servers.
 6. `background` workers process async tasks.
 
-## Main Runtime Components
+## Main Services
 
-### `web_server`
+- `web_server` (Next.js)
+- `api_server` (FastAPI)
+- `nginx` (in-instance reverse proxy)
+- `relational_db` (PostgreSQL)
+- `cache` (Redis)
+- `index` (Vespa)
+- `opensearch` (OpenSearch)
+- `inference_model_server` / `indexing_model_server`
+- `background` (Celery workers)
 
-- Next.js frontend
-- renders app UI and settings
+## Neural Labs Runtime Path
 
-### `api_server`
-
-- FastAPI backend
-- auth, chat, admin APIs, voice APIs, and system endpoints
-- exposes `/health`
-
-### `nginx`
-
-- reverse proxy for web and API on instance
-
-### `relational_db`
-
-- PostgreSQL for core app state
-
-### `cache`
-
-- Redis for caching and token storage
-
-### `index`
-
-- Vespa document index
-
-### `opensearch`
-
-- OpenSearch search backend
-
-### `inference_model_server` / `indexing_model_server`
-
-- model-serving infrastructure
-
-### `background`
-
-- async workers and scheduled jobs
+- Web route: `/neural-labs`
+- Routing behavior:
+  - `/neural-labs` now acts as an authenticated launcher route in `web_server`
+  - the default target is the bundled local app at `/neural-labs-app/desktop`
+  - the launcher signs a short-lived trusted-login token for the current Onyx user
+- Access controls:
+  - existing Onyx auth and feature gates remain in place before redirect
+  - global gate: `ENABLE_NEURAL_LABS=true`
+  - per-user gate: `enable_neural_labs` toggle in Admin Users
+- Runtime ownership:
+  - desktop UX/runtime lives in the vendored `neural-labs/` app and `neural_labs` Compose service
+  - nginx proxies `/neural-labs-app/*` to the local `neural_labs` service
+  - workspace containers are created from the bundled `neural-labs-workspace` image
 
 ## SSH Path
 
 - `ssh-chatvsp.vsp-app-aws-us-west-2.com` resolves to NLB
-- NLB forwards TCP/22 to the EC2 target
+- NLB forwards TCP/22 to the same EC2 instance

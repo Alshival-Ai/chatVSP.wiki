@@ -1,22 +1,38 @@
-# chatVSP Customer Guide
+# chatVSP Local Wiki
 
-This wiki is for customer and end-user guidance.
+This folder is the local copy of operational documentation for chatVSP.
 
 ## Start Here
 
-- [Quick Start](Quick-Start)
-- [Using chatVSP](Using-chatVSP)
-- [Voice Features](Voice-Capabilities)
-- [Troubleshooting](Troubleshooting)
-- [FAQ](FAQ)
+- [Deployment](Deployment.md)
+- [Architecture](Architecture.md)
+- [AWS Architecture and Networking](AWS-Architecture-and-Networking.md)
+- [Health Checks](Health-Checks.md)
+- [Branding and Custom Images](Branding-and-Custom-Images.md)
+- [Troubleshooting 502 and Voice WebSockets](Troubleshooting-502-and-Voice-WebSockets.md)
+- [Voice Capabilities](Voice-Capabilities.md)
 
-## Product URL
+## Current Production Endpoints (2026-04-14)
 
-- `https://chatvsp.vsp-app-aws-us-west-2.com`
+- App: `https://chatvsp.vsp-app-aws-us-west-2.com`
+- SSH: `ssh-chatvsp.vsp-app-aws-us-west-2.com:22`
 
-## Internal Technical Documentation
+## Important Rule
 
-Infrastructure, AWS networking, deployment runbooks, and engineering internals are maintained in:
+If you want ChatVSP custom UI/behavior, do not rely only on pulled `onyxdotapp/*` images. Build from this repository for `web_server` and backend services.
 
-- `ProjectWIKI` in the repository:
-- https://github.com/Alshival-Ai/chatVSP/tree/main/ProjectWIKI
+## Neural Labs Status
+
+- Neural Labs is now launcher-based from chatVSP:
+  - `/neural-labs` keeps primary Onyx auth + feature gating
+  - after auth/gate checks, it signs a short-lived trusted-login token
+  - the default target is the bundled local desktop at `/neural-labs-app/desktop`
+- Required flags remain:
+  - global: `ENABLE_NEURAL_LABS=true`
+  - per-user: `Admin -> Users -> Edit user -> Neural Labs Access`
+- Runtime ownership:
+  - desktop implementation is vendored under `neural-labs/`
+  - Docker Compose builds `neural_labs` and `neural_labs_workspace` with the normal prod bake flow
+- Claude Code:
+  - the bundled workspace image installs the `claude` CLI
+  - runtime Claude/Bedrock env is passed into Neural Labs workspace containers
